@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planto - Breath Natural (Fixed Edition)</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #04240d;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+
+<body class="text-gray-300 min-h-screen antialiased pb-6">
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-20">
+
+        <header class="sticky top-4 z-40 flex items-center justify-between py-4 glass-card px-6 rounded-2xl shadow-xl">
+            <div class="flex items-center space-x-2">
+                <span class="text-2xl">🪴</span>
+                <span class="text-xl font-bold tracking-wider text-white">Planto.</span>
+            </div>
+
+            <nav class="hidden md:flex items-center space-x-8 text-xs font-medium text-gray-400">
+                <a href="#home" data-lang="navHome" class="text-white hover:text-emerald-400 transition">Bosh sahifa</a>
+                <a href="#rooms" data-lang="navRooms" class="hover:text-emerald-400 transition">Xonalar</a>
+                <a href="#trendy" data-lang="navTypes" class="hover:text-emerald-400 transition">O'simlik turlari</a>
+                <a href="#top-selling" data-lang="navMore" class="hover:text-emerald-400 transition">Ko'proq</a>
+                <a href="#footer" data-lang="navContact" class="hover:text-emerald-400 transition">Aloqa</a>
+            </nav>
+
+            <div class="flex items-center space-x-4">
+                <div class="relative hidden sm:block">
+                    <input type="text" id="searchInput" placeholder="Qidirish..."
+                        class="bg-white/5 border border-white/10 rounded-xl px-3 py-1 text-xs text-white focus:outline-none focus:border-emerald-500 w-36 transition-all focus:w-48">
+                    <i class="fa-solid fa-magnifying-glass absolute right-3 top-2 text-gray-400 text-[10px]"></i>
+                </div>
+
+                <select id="langSwitcher"
+                    class="bg-white/5 border border-white/10 rounded-xl px-2 py-1 text-xs text-white focus:outline-none focus:border-emerald-500 cursor-pointer transition">
+                    <option value="uz" class="bg-[#030a05]" selected>UZ</option>
+                    <option value="en" class="bg-[#030a05]">EN</option>
+                    <option value="ru" class="bg-[#030a05]">RU</option>
+                </select>
+
+                <button class="hover:text-white transition cursor-pointer relative text-sm">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span id="cartCount"
+                        class="absolute -top-1.5 -right-1.5 bg-emerald-500 text-[9px] w-3.5 h-3.5 rounded-full flex items-center justify-center text-white font-bold">0</span>
+                </button>
+            </div>
+        </header>
+
+        <section id="home" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-4">
+            <div class="lg:col-span-8 glass-card rounded-3xl p-8 md:p-12 space-y-6 relative overflow-hidden">
+                <div class="absolute -top-24 -left-24 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl"></div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <div class="space-y-4">
+                        <h1 class="text-4xl md:text-6xl font-light text-white leading-tight">
+                            <span data-lang="heroTitle1">Tabiiy</span> <br>
+                            <span class="font-semibold" data-lang="heroTitle2">Nafas oling</span>
+                        </h1>
+                        <p data-lang="heroDesc" class="text-gray-400 text-xs leading-relaxed">
+                            Tabiat go'zalligini uyingizga olib kiring. Bizning o'simliklarimiz sizga toza havo va
+                            xotirjamlik ulashadi.
+                        </p>
+                        <div class="flex items-center space-x-4 pt-2">
+                            <a href="#top-selling" data-lang="btnExplore"
+                                class="border border-white/20 hover:border-white text-white px-6 py-2.5 rounded-xl text-xs font-medium transition text-center">Ko'rish</a>
+                        </div>
+                    </div>
+                    <div class="flex justify-center">
+                        <img src="https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&q=80&w=400"
+                            class="h-60 object-contain drop-shadow-[0_20px_50px_rgba(16,185,129,0.2)]">
+                    </div>
+                </div>
+            </div>
+
+            <div onclick="openModal('p1')"
+                class="lg:col-span-4 glass-card rounded-3xl p-6 group cursor-pointer hover:border-white/20 transition flex flex-col justify-between h-full">
+                <div>
+                    <span data-lang="badgeTrendy"
+                        class="text-[10px] text-emerald-400 uppercase tracking-wider font-semibold block mb-1">Ommabop
+                        o'simlik</span>
+                    <h3 data-lang="p1_name" class="text-base font-medium text-white mb-2">Calathea Premium</h3>
+                </div>
+                <div class="h-40 rounded-2xl overflow-hidden my-4 bg-white/5 flex items-center justify-center">
+                    <img src="https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&q=80&w=400"
+                        class="h-32 object-contain group-hover:scale-105 transition duration-500">
+                </div>
+                <button data-lang="btnInfo"
+                    class="w-full bg-white/10 text-white py-2.5 rounded-xl text-xs font-medium group-hover:bg-white group-hover:text-black transition">Batafsil
+                    ma'lumot</button>
+            </div>
+        </section>
+
+        <section id="rooms" class="space-y-6">
+            <div class="text-center">
+                <h2 data-lang="secRooms"
+                    class="text-sm font-semibold tracking-widest uppercase border-b border-white/10 pb-2 inline-block">
+                    Xonalar Bo'yicha</h2>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="relative h-32 rounded-2xl overflow-hidden group cursor-pointer shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=400"
+                        class="w-full h-full object-cover group-hover:scale-110 transition duration-500 brightness-50">
+                    <div class="absolute inset-0 flex items-end p-4 bg-gradient-to-t from-black/80 to-transparent">
+                        <span data-lang="roomOffice" class="text-xs font-medium text-white">Ofis</span>
+                    </div>
+                </div>
+                <div class="relative h-32 rounded-2xl overflow-hidden group cursor-pointer shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&q=80&w=400"
+                        class="w-full h-full object-cover group-hover:scale-110 transition duration-500 brightness-50">
+                    <div class="absolute inset-0 flex items-end p-4 bg-gradient-to-t from-black/80 to-transparent">
+                        <span data-lang="roomBedroom" class="text-xs font-medium text-white">Yotoqxona</span>
+                    </div>
+                </div>
+                <div class="relative h-32 rounded-2xl overflow-hidden group cursor-pointer shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&q=80&w=400"
+                        class="w-full h-full object-cover group-hover:scale-110 transition duration-500 brightness-50">
+                    <div class="absolute inset-0 flex items-end p-4 bg-gradient-to-t from-black/80 to-transparent">
+                        <span data-lang="roomLiving" class="text-xs font-medium text-white">Yashash Xonasi</span>
+                    </div>
+                </div>
+                <div class="relative h-32 rounded-2xl overflow-hidden group cursor-pointer shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&q=80&w=400"
+                        class="w-full h-full object-cover group-hover:scale-110 transition duration-500 brightness-50">
+                    <div class="absolute inset-0 flex items-end p-4 bg-gradient-to-t from-black/80 to-transparent">
+                        <span data-lang="roomKitchen" class="text-xs font-medium text-white">Oshxona</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="trendy" class="space-y-6">
+            <div class="text-center">
+                <span data-lang="secTrendy"
+                    class="text-sm text-gray-400 tracking-widest uppercase border-b border-white/10 pb-1">Bizning Trend
+                    O'simliklar</span>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div onclick="openModal('p1')"
+                    class="glass-card rounded-2xl p-4 text-center group cursor-pointer hover:border-emerald-500/20 transition">
+                    <img src="https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&q=80&w=400"
+                        class="h-24 mx-auto object-contain group-hover:scale-105 transition">
+                    <h4 data-lang="p1_name" class="text-xs font-medium text-white mt-2">Calathea Premium</h4>
+                    <span class="text-xs text-emerald-400 block font-medium mt-1">Rs. 550/-</span>
+                    <span data-lang="careMedium"
+                        class="text-[9px] bg-white/5 text-gray-400 px-2 py-0.5 rounded-md mt-2 inline-block">O'rtacha
+                        parvarish</span>
+                </div>
+                <div onclick="openModal('p2')"
+                    class="glass-card rounded-2xl p-4 text-center group cursor-pointer hover:border-emerald-500/20 transition">
+                    <img src="https://images.unsplash.com/photo-1614594975525-e45190c55d0b?auto=format&fit=crop&q=80&w=400"
+                        class="h-24 mx-auto object-contain group-hover:scale-105 transition">
+                    <h4 data-lang="p2_name" class="text-xs font-medium text-white mt-2">Monstera Deliciosa</h4>
+                    <span class="text-xs text-emerald-400 block font-medium mt-1">Rs. 850/-</span>
+                    <span data-lang="careFast"
+                        class="text-[9px] bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded-md mt-2 inline-block">Tez
+                        o'suvchi</span>
+                </div>
+                <div onclick="openModal('p3')"
+                    class="glass-card rounded-2xl p-4 text-center group cursor-pointer hover:border-emerald-500/20 transition">
+                    <img src="https://avatars.mds.yandex.net/i?id=265f0bc828cc90fd8f22df74cf807ab6fd1c713d-5227935-images-thumbs&n=13"
+                        class="h-24 mx-auto object-contain group-hover:scale-105 transition">
+                    <h4 data-lang="p3_name" class="text-xs font-medium text-white mt-2">Ficus Elastica</h4>
+                    <span class="text-xs text-emerald-400 block font-medium mt-1">Rs. 620/-</span>
+                    <span data-lang="careMedium"
+                        class="text-[9px] bg-white/5 text-gray-400 px-2 py-0.5 rounded-md mt-2 inline-block">O'rtacha
+                        parvarish</span>
+                </div>
+                <div onclick="openModal('p4')"
+                    class="glass-card rounded-2xl p-4 text-center group cursor-pointer hover:border-emerald-500/20 transition">
+                    <img src="https://images.unsplash.com/photo-1596547609652-9cf5d8d76921?auto=format&fit=crop&q=80&w=400"
+                        class="h-24 mx-auto object-contain group-hover:scale-105 transition">
+                    <h4 data-lang="p4_name" class="text-xs font-medium text-white mt-2">Aloe Grand</h4>
+                    <span class="text-xs text-emerald-400 block font-medium mt-1">Rs. 299/-</span>
+                    <span data-lang="careEasy"
+                        class="text-[9px] bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded-md mt-2 inline-block">Oson
+                        parvarish</span>
+                </div>
+                 <div onclick="openModal('p5')"
+                    class="glass-card rounded-2xl p-4 text-center group cursor-pointer hover:border-emerald-500/20 transition">
+                    <img src="https://i.pinimg.com/736x/fb/71/da/fb71dab150cd60df2b60c4028a999643.jpg"
+                        class="h-24 mx-auto object-contain group-hover:scale-105 transition">
+                    <h4 data-lang="p4_name" class="text-xs font-medium text-white mt-2">Aloe Grand</h4>
+                    <span class="text-xs text-emerald-400 block font-medium mt-1">Rs. 299/-</span>
+                    <span data-lang="careEasy"
+                        class="text-[9px] bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded-md mt-2 inline-block">Oson
+                        parvarish</span>
+                </div>
+                 <div onclick="openModal('p6')"
+                    class="glass-card rounded-2xl p-4 text-center group cursor-pointer hover:border-emerald-500/20 transition">
+                    <img src="https://t3.ftcdn.net/jpg/11/79/96/88/360_F_1179968818_HDBtvZfcQrrytrlcchHJ7OXflaQVExuZ.jpg"
+                        class="h-24 mx-auto object-contain group-hover:scale-105 transition">
+                    <h4 data-lang="p3_name" class="text-xs font-medium text-white mt-2">Small Desk Plant</h4>
+                    <span class="text-xs text-emerald-400 block font-medium mt-1">Rs. 520/-</span>
+                    <span data-lang="careMedium"
+                        class="text-[9px] bg-white/5 text-gray-400 px-2 py-0.5 rounded-md mt-2 inline-block">O'rtacha
+                        parvarish</span>
+                </div>
+                <div onclick="openModal('p7')"
+                    class="glass-card rounded-2xl p-4 text-center group cursor-pointer hover:border-emerald-500/20 transition">
+                    <img src="https://i.pinimg.com/736x/69/39/f0/6939f0a2227a1a5f20fd1741041536e2.jpg"
+                        class="h-24 mx-auto object-contain group-hover:scale-105 transition">
+                    <h4 data-lang="p3_name" class="text-xs font-medium text-white mt-2">Pink Orchids</h4>
+                    <span class="text-xs text-emerald-400 block font-medium mt-1">Rs. 620/-</span>
+                    <span data-lang="careMedium"
+                        class="text-[9px] bg-white/5 text-gray-400 px-2 py-0.5 rounded-md mt-2 inline-block">O'rtacha
+                        parvarish</span>
+                </div>
+                <div onclick="openModal('p8')"
+                    class="glass-card rounded-2xl p-4 text-center group cursor-pointer hover:border-emerald-500/20 transition">
+                    <img src="https://avatars.mds.yandex.net/i?id=a6caccc8d5ab8d450d972f00fb17301b775dec8f-5298752-images-thumbs&ref=rim&n=33&w=480&h=240"
+                        class="h-24 mx-auto object-contain group-hover:scale-105 transition">
+                    <h4 data-lang="p3_name" class="text-xs font-medium text-white mt-2">Fresh Air Plant</h4>
+                    <span class="text-xs text-emerald-400 block font-medium mt-1">Rs. 750/-</span>
+                    <span data-lang="careMedium"
+                        class="text-[9px] bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded-md mt-2 inline-block">Tez o'suvchi
+                        </span>
+                </div>
+            </div>
+        </section>
+
+        <section id="top-selling" class="space-y-6">
+            <div class="text-center">
+                <span data-lang="secTopSelling"
+                    class="text-sm text-gray-400 tracking-widest uppercase border-b border-white/10 pb-1">Eng Ko'p
+                    Sotilganlar</span>
+            </div>
+
+            <div id="productsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                <div class="product-card glass-card rounded-2xl p-3 text-center group cursor-pointer"
+                    onclick="openModal('p1')">
+                    <div class="h-28 rounded-xl overflow-hidden mb-2 bg-white/5 flex items-center justify-center"><img
+                            src="https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&q=80&w=300"
+                            class="h-20 object-contain group-hover:scale-110 transition"></div>
+                    <h4 data-lang="p1_name" class="text-xs font-medium text-white truncate">Calathea Premium</h4>
+                    <span class="text-[11px] text-emerald-400 block mt-1">Rs. 550/-</span>
+                </div>
+                <div class="product-card glass-card rounded-2xl p-3 text-center group cursor-pointer"
+                    onclick="openModal('p2')">
+                    <div class="h-28 rounded-xl overflow-hidden mb-2 bg-white/5 flex items-center justify-center"><img
+                            src="https://images.unsplash.com/photo-1614594975525-e45190c55d0b?auto=format&fit=crop&q=80&w=300"
+                            class="h-20 object-contain group-hover:scale-110 transition"></div>
+                    <h4 data-lang="p2_name" class="text-xs font-medium text-white truncate">Monstera Deliciosa</h4>
+                    <span class="text-[11px] text-emerald-400 block mt-1">Rs. 850/-</span>
+                </div>
+                <div class="product-card glass-card rounded-2xl p-3 text-center group cursor-pointer"
+                    onclick="openModal('p3')">
+                    <div class="h-28 rounded-xl overflow-hidden mb-2 bg-white/5 flex items-center justify-center"><img
+                            src="https://i.pinimg.com/originals/c1/02/cc/c102cc7cd3a5f38a3ebe1b18055ac558.jpg"
+                            class="h-20 object-contain group-hover:scale-110 transition"></div>
+                    <h4 data-lang="p3_name" class="text-xs font-medium text-white truncate">Ficus Elastica</h4>
+                    <span class="text-[11px] text-emerald-400 block mt-1">Rs. 620/-</span>
+                </div>
+                <div class="product-card glass-card rounded-2xl p-3 text-center group cursor-pointer"
+                    onclick="openModal('p4')">
+                    <div class="h-28 rounded-xl overflow-hidden mb-2 bg-white/5 flex items-center justify-center"><img
+                            src="https://images.unsplash.com/photo-1596547609652-9cf5d8d76921?auto=format&fit=crop&q=80&w=300"
+                            class="h-20 object-contain group-hover:scale-110 transition"></div>
+                    <h4 data-lang="p4_name" class="text-xs font-medium text-white truncate">Aloe Grand</h4>
+                    <span class="text-[11px] text-emerald-400 block mt-1">Rs. 299/-</span>
+                </div>
+                <div class="product-card glass-card rounded-2xl p-3 text-center group cursor-pointer"
+                    onclick="openModal('p5')">
+                    <div class="h-28 rounded-xl overflow-hidden mb-2 bg-white/5 flex items-center justify-center"><img
+                            src="https://images.unsplash.com/photo-1463936575829-25148e1db1b8?auto=format&fit=crop&q=80&w=300"
+                            class="h-20 object-contain group-hover:scale-110 transition"></div>
+                    <h4 data-lang="p5_name" class="text-xs font-medium text-white truncate">Snake Plant O2</h4>
+                    <span class="text-[11px] text-emerald-400 block mt-1">Rs. 410/-</span>
+                </div>
+                <div class="product-card glass-card rounded-2xl p-3 text-center group cursor-pointer"
+                    onclick="openModal('p6')">
+                    <div class="h-28 rounded-xl overflow-hidden mb-2 bg-white/5 flex items-center justify-center"><img
+                            src="https://avatars.mds.yandex.net/i?id=4aabd368a3b04a826b3abcff3ee25b66_l-9559767-images-thumbs&n=13"
+                            class="h-20 object-contain group-hover:scale-110 transition"></div>
+                    <h4 data-lang="p6_name" class="text-xs font-medium text-white truncate">Desert Cactus</h4>
+                    <span class="text-[11px] text-emerald-400 block mt-1">Rs. 250/-</span>
+                </div>
+                <div class="product-card glass-card rounded-2xl p-3 text-center group cursor-pointer"
+                    onclick="openModal('p7')">
+                    <div class="h-28 rounded-xl overflow-hidden mb-2 bg-white/5 flex items-center justify-center"><img
+                            src="https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?auto=format&fit=crop&q=80&w=300"
+                            class="h-20 object-contain group-hover:scale-110 transition"></div>
+                    <h4 data-lang="p7_name" class="text-xs font-medium text-white truncate">Small Desk Plant</h4>
+                    <span class="text-[11px] text-emerald-400 block mt-1">Rs. 599/-</span>
+                </div>
+                <div class="product-card glass-card rounded-2xl p-3 text-center group cursor-pointer"
+                    onclick="openModal('p8')">
+                    <div class="h-28 rounded-xl overflow-hidden mb-2 bg-white/5 flex items-center justify-center"><img
+                            src="https://avatars.mds.yandex.net/i?id=a6caccc8d5ab8d450d972f00fb17301b775dec8f-5298752-images-thumbs&ref=rim&n=33&w=480&h=240"
+                            class="h-20 object-contain group-hover:scale-110 transition"></div>
+                    <h4 data-lang="p8_name" class="text-xs font-medium text-white truncate">Fresh Air Plant</h4>
+                    <span class="text-[11px] text-emerald-400 block mt-1">Rs. 575/-</span>
+                </div>
+                <div class="product-card glass-card rounded-2xl p-3 text-center group cursor-pointer"
+                    onclick="openModal('p9')">
+                    <div class="h-28 rounded-xl overflow-hidden mb-2 bg-white/5 flex items-center justify-center"><img
+                            src="https://avatars.mds.yandex.net/get-mpic/5299050/2a000001964acf72b386b02d287638ab4946/orig"
+                            class="h-20 object-contain group-hover:scale-110 transition"></div>
+                    <h4 data-lang="p9_name" class="text-xs font-medium text-white truncate">Pink Orchids</h4>
+                    <span class="text-[11px] text-emerald-400 block mt-1">Rs. 950/-</span>
+                </div>
+                <div class="product-card glass-card rounded-2xl p-3 text-center group cursor-pointer"
+                    onclick="openModal('p10')">
+                    <div class="h-28 rounded-xl overflow-hidden mb-2 bg-white/5 flex items-center justify-center"><img
+                            src="https://i.pinimg.com/736x/99/31/f9/9931f979bfa9c56c0e11d198ca491e46.jpg"
+                            class="h-20 object-contain group-hover:scale-110 transition"></div>
+                    <h4 data-lang="p10_name" class="text-xs font-medium text-white truncate">Fern Classic</h4>
+                    <span class="text-[11px] text-emerald-400 block mt-1">Rs. 340/-</span>
+                </div>
+                <div class="product-card glass-card rounded-2xl p-3 text-center group cursor-pointer"
+                    onclick="openModal('p11')">
+                    <div class="h-28 rounded-xl overflow-hidden mb-2 bg-white/5 flex items-center justify-center"><img
+                            src="https://i.pinimg.com/736x/e0/04/d2/e004d2851ff7931e9e3ea74612bf44cf.jpg"
+                            class="h-20 object-contain group-hover:scale-110 transition"></div>
+                    <h4 data-lang="p11_name" class="text-xs font-medium text-white truncate">Bonsai Master</h4>
+                    <span class="text-[11px] text-emerald-400 block mt-1">Rs. 1200/-</span>
+                </div>
+                <div class="product-card glass-card rounded-2xl p-3 text-center group cursor-pointer"
+                    onclick="openModal('p12')">
+                    <div class="h-28 rounded-xl overflow-hidden mb-2 bg-white/5 flex items-center justify-center"><img
+                            src="https://planeta-leta.com/upload/iblock/5ed/9y7rnhw2ccw483ib549jn3zpvcnm35dj.png"
+                            class="h-20 object-contain group-hover:scale-110 transition"></div>
+                    <h4 data-lang="p12_name" class="text-xs font-medium text-white truncate">Succulent Mix</h4>
+                    <span class="text-[11px] text-emerald-400 block mt-1">Rs. 180/-</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-6">
+            <div class="text-center">
+                <span data-lang="secReview"
+                    class="text-sm text-gray-400 tracking-widest uppercase border-b border-white/10 pb-1">Mijozlar
+                    Fikri</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                <div class="glass-card rounded-xl p-4 space-y-2">
+                    <div class="flex items-center space-x-2"><img
+                            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100"
+                            class="w-7 h-7 rounded-full object-cover">
+                        <h4 class="text-xs font-medium text-white">Maza Roud</h4>
+                    </div>
+                    <p class="text-[11px] text-gray-400 italic">"Gullar shunchalik yangi va xushbo'y ekan, uydagi muhit
+                        o'zgardi."</p>
+                </div>
+                <div class="glass-card rounded-xl p-4 space-y-2 border border-emerald-500/20">
+                    <div class="flex items-center space-x-2"><img
+                            src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=100"
+                            class="w-7 h-7 rounded-full object-cover">
+                        <h4 class="text-xs font-medium text-white">Suniya H.</h4>
+                    </div>
+                    <p class="text-[11px] text-gray-400 italic">"Sifat daxshat darajada zo'r, parvarish bo'yicha
+                        ma'lumotlar juda yordam berdi!"</p>
+                </div>
+                <div class="glass-card rounded-xl p-4 space-y-2">
+                    <div class="flex items-center space-x-2"><img
+                            src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=100"
+                            class="w-7 h-7 rounded-full object-cover">
+                        <h4 class="text-xs font-medium text-white">Lili Dalton</h4>
+                    </div>
+                    <p class="text-[11px] text-gray-400 italic">"Yetkazib berish juda tez va qadoqlari xavfsiz
+                        qilingan."</p>
+                </div>
+            </div>
+        </section>
+
+        <footer id="footer"
+            class="glass-card rounded-2xl p-8 grid grid-cols-1 md:grid-cols-4 gap-8 text-xs text-gray-400">
+            <div class="space-y-3">
+                <div class="flex items-center space-x-2 text-white font-bold text-base">
+                    <span>🪴</span> <span>Planto.</span>
+                </div>
+                <p data-lang="footerDesc">Tabiat nafasi va yashillik olami endi uyingizda.</p>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold mb-3" data-lang="footerLinks">Tezkor havolalar</h4>
+                <div class="space-y-2">
+                    <p><a href="#home" class="hover:text-emerald-400">Biz haqimizda</a></p>
+                    <p><a href="#trendy" class="hover:text-emerald-400">Mahsulotlar</a></p>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold mb-3">Contact</h4>
+                <div class="space-y-2">
+                    <p>+998 90 123 45 67</p>
+                    <p>support@planto.uz</p>
+                </div>
+            </div>
+            <div class="space-y-3">
+                <h4 class="text-white font-semibold" data-lang="footerSubs">Yangiliklarga obuna bo'ling</h4>
+                <div class="flex gap-1">
+                    <input type="email" placeholder="Email..."
+                        class="bg-white/5 border border-white/10 rounded-lg px-2 py-2 text-xs text-white focus:outline-none w-full">
+                    <button onclick="alert('Rahmat!')"
+                        class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 rounded-lg font-medium transition cursor-pointer">Ok</button>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <div id="plantModal"
+        class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div
+            class="glass-card w-full max-w-md rounded-3xl p-6 relative overflow-hidden shadow-2xl border border-white/10">
+            <button onclick="closeModal()"
+                class="absolute top-4 right-4 text-gray-400 hover:text-white text-lg cursor-pointer"><i
+                    class="fa-solid fa-xmark"></i></button>
+            <div class="space-y-4">
+                <div class="h-48 rounded-2xl bg-white/5 flex items-center justify-center overflow-hidden">
+                    <img id="modalImg" src="" class="h-40 object-contain">
+                </div>
+                <div class="flex items-center justify-between">
+                    <h2 id="modalName" class="text-lg font-bold text-white">Plant Name</h2>
+                    <span id="modalPrice" class="text-sm font-semibold text-emerald-400">Rs. 000</span>
+                </div>
+                <p id="modalDesc" class="text-xs text-gray-400 leading-relaxed">Tavsif</p>
+                <div class="grid grid-cols-3 gap-2 pt-2 text-center text-[10px]">
+                    <div class="bg-white/5 p-2 rounded-xl border border-white/5">
+                        <span class="text-gray-400 block mb-0.5"><i
+                                class="fa-solid fa-arrows-up-down text-emerald-400"></i> Size</span>
+                        <span id="statSize" class="text-white font-medium">Medium</span>
+                    </div>
+                    <div class="bg-white/5 p-2 rounded-xl border border-white/5">
+                        <span class="text-gray-400 block mb-0.5"><i class="fa-solid fa-droplet text-blue-400"></i>
+                            Water</span>
+                        <span id="statWater" class="text-white font-medium">50%</span>
+                    </div>
+                    <div class="bg-white/5 p-2 rounded-xl border border-white/5">
+                        <span class="text-gray-400 block mb-0.5"><i class="fa-solid fa-wind text-teal-400"></i> O2
+                            Level</span>
+                        <span id="statO2" class="text-white font-medium">High</span>
+                    </div>
+                </div>
+                <button onclick="addToCart()"
+                    class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-medium py-2.5 rounded-xl text-xs transition cursor-pointer flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span data-lang="btnBuy">Sotib olish</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentCart = 0;
+        let selectedLanguage = 'uz';
+
+        const productsDatabase = {
+            p1: { img: "https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&q=80&w=400", price: "Rs. 550/-", size: "Medium", water: "60%", o2: "High" },
+            p2: { img: "https://images.unsplash.com/photo-1614594975525-e45190c55d0b?auto=format&fit=crop&q=80&w=400", price: "Rs. 850/-", size: "Large", water: "70%", o2: "Maximum" },
+            p3: { img: "https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&q=80&w=400", price: "Rs. 620/-", size: "Large", water: "50%", o2: "High" },
+            p4: { img: "https://images.unsplash.com/photo-1596547609652-9cf5d8d76921?auto=format&fit=crop&q=80&w=400", price: "Rs. 299/-", size: "Medium", water: "20%", o2: "Medium" },
+            p5: { img: "https://images.unsplash.com/photo-1463936575829-25148e1db1b8?auto=format&fit=crop&q=80&w=400", price: "Rs. 410/-", size: "Medium", water: "30%", o2: "High" },
+            p6: { img: "https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&q=80&w=400", price: "Rs. 250/-", size: "Small", water: "10%", o2: "Low" },
+            p7: { img: "https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?auto=format&fit=crop&q=80&w=400", price: "Rs. 599/-", size: "Small", water: "40%", o2: "Medium" },
+            p8: { img: "https://images.unsplash.com/photo-1470058869855-412f56c3bb33?auto=format&fit=crop&q=80&w=400", price: "Rs. 575/-", size: "Medium", water: "50%", o2: "High" },
+            p9: { img: "https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?auto=format&fit=crop&q=80&w=400", price: "Rs. 950/-", size: "Medium", water: "60%", o2: "Medium" },
+            p10: { img: "https://images.unsplash.com/photo-1517576011400-33758b9cf6d2?auto=format&fit=crop&q=80&w=400", price: "Rs. 340/-", size: "Medium", water: "65%", o2: "High" },
+            p11: { img: "https://images.unsplash.com/photo-1613143575397-6a1c43fb3286?auto=format&fit=crop&q=80&w=400", price: "Rs. 1200/-", size: "Large", water: "40%", o2: "Maximum" },
+            p12: { img: "https://images.unsplash.com/photo-1545167622-3a6ac756afa4?auto=format&fit=crop&q=80&w=400", price: "Rs. 180/-", size: "Small", water: "15%", o2: "Low" }
+        };
+
+        const translations = {
+            uz: {
+                navHome: "Bosh sahifa", navRooms: "Xonalar", navTypes: "O'simlik turlari", navMore: "Ko'proq", navContact: "Aloqa",
+                heroTitle1: "Tabiiy", heroTitle2: "Nafas oling", secRooms: "Xonalar bo'yicha",
+                heroDesc: "Tabiat go'zalligini uyingizga olib kiring. Bizning o'simliklarimiz sizga toza havo va xotirjamlik ulashadi.",
+                btnExplore: "Ko'rish", badgeTrendy: "Ommabop o'simlik", btnBuy: "Sotib olish", btnInfo: "Batafsil ma'lumot",
+                secTrendy: "Bizning Trend O'simliklar", secTopSelling: "Eng ko'p sotilganlar", secReview: "Mijozlar Fikri",
+                roomOffice: "Ofis", roomBedroom: "Yotoqxona", roomLiving: "Yashash xonasi", roomKitchen: "Oshxona",
+                footerDesc: "Tabiat nafasi va yashillik olami endi uyingizda.", footerLinks: "Tezkor havolalar", footerSubs: "Obuna bo'ling",
+                careMedium: "O'rtacha parvarish", careEasy: "Oson parvarish", careFast: "Tez o'suvchi",
+                p1_name: "Calathea Premium", p1_desc: "Chiroyli chiziqli barglari bilan xonani bezatish uchun ajoyib o'simlik.",
+                p2_name: "Monstera Deliciosa", p2_desc: "Teshikli katta barglari bilan tropik kayfiyat bag'ishlovchi mashhur o'simlik.",
+                p3_name: "Ficus Elastica", p3_desc: "Yaltiroq qora-yashil bargli, uydagi changlarni yutuvchi mukammal gul.",
+                p4_name: "Aloe Grand", p4_desc: "Dorivor xususiyatlarga ega va parvarish qilish juda oson bo'lgan Aloe guli.",
+                p5_name: "Snake Plant O2", p5_desc: "Tunda ham kislorod ishlab chiqaradigan yotoqxona uchun ideal tanlov.",
+                p6_name: "Desert Cactus", p6_desc: "Suv talab qilmaydigan, ofis va ish stoli uchun eng chidamli kaktus.",
+                p7_name: "Small Desk Plant", p7_desc: "Stol ustiga qo'yish uchun ixcham va doim yashil turuvchi o'simlik.",
+                p8_name: "Fresh Air Plant", p8_desc: "Xonadagi karbonat angidridni kamaytiruvchi eng toza havo manbai.",
+                p9_name: "Pink Orchids", p9_desc: "Gullari bilan uyingizga o'zgacha go'zallik va nafosat olib kiruvchi orxideya.",
+                p10_name: "Fern Classic", p10_desc: "Namlikni xush ko'ruvchi va barglari nafis joylashgan klassik patsimon o'simlik.",
+                p11_name: "Bonsai Master", p11_desc: "Yillar davomida shakllantirilgan, haqiqiy yapon san'ati namunasi bo'lgan mitti daraxt.",
+                p12_name: "Succulent Mix", p12_desc: "Kichik hajmdagi shinam idishlarga mos keluvchi go'zal sukkulentlar."
+            },
+            en: {
+                navHome: "Home", navRooms: "Rooms", navTypes: "Plant Types", navMore: "More", navContact: "Contact",
+                heroTitle1: "Breath", heroTitle2: "Natural", secRooms: "Browse by Room",
+                heroDesc: "Bring nature beauty into your home. Our plants give you fresh air and tranquility.",
+                btnExplore: "Explore", badgeTrendy: "Trendy House Plant", btnBuy: "Buy Now", btnInfo: "More Info",
+                secTrendy: "Our Trendy Plants", secTopSelling: "Our Top Selling", secReview: "Customer Review",
+                roomOffice: "Office", roomBedroom: "Bedroom", roomLiving: "Living Room", roomKitchen: "Kitchen",
+                footerDesc: "The breath of nature and the world of greenery is now in your home.", footerLinks: "Quick Links", footerSubs: "Subscribe to News",
+                careMedium: "Medium Care", careEasy: "Easy Care", careFast: "Fast Growing",
+                p1_name: "Calathea Premium", p1_desc: "An excellent plant for room decoration with beautiful striped leaves.",
+                p2_name: "Monstera Deliciosa", p2_desc: "Famous tropical plant that brings premium jungle vibes with large split leaves.",
+                p3_name: "Ficus Elastica", p3_desc: "Glossy dark green leaves, perfect plant for air purification and dust control.",
+                p4_name: "Aloe Grand", p4_desc: "Medicinal aloe vera plant which is incredibly easy to take care of.",
+                p5_name: "Snake Plant O2", p5_desc: "Produces oxygen even at night, making it perfect for your bedroom layout.",
+                p6_name: "Desert Cactus", p6_desc: "Requires almost no watering, highly durable cactus for office spaces.",
+                p7_name: "Small Desk Plant", p7_desc: "Compact evergreen desk setup companion that refreshes your focus.",
+                p8_name: "Fresh Air Plant", p8_desc: "Reduces carbon dioxide effectively and generates absolute fresh air.",
+                p9_name: "Pink Orchids", p9_desc: "Brings exclusive luxury beauty and colorful aesthetics to your interior.",
+                p10_name: "Fern Classic", p10_desc: "Moisture-loving traditional fern plant with highly elegant green leaves.",
+                p11_name: "Bonsai Master", p11_desc: "A masterpiece of premium Japanese art formed perfectly over generations.",
+                p12_name: "Succulent Mix", p12_desc: "Adorable and small size colorful succulents for compact spaces."
+            },
+            ru: {
+                navHome: "Главная", navRooms: "Комнаты", navTypes: "Виды", navMore: "Еще", navContact: "Контакты",
+                heroTitle1: "Дышите", heroTitle2: "Естественно", secRooms: "Поиск по комнатам",
+                heroDesc: "Принесите красоту природы в свой дом. Наши растения подарят вам свежий воздух и покой.",
+                btnExplore: "Обзор", badgeTrendy: "Популярное", btnBuy: "Купить", btnInfo: "Подробнее",
+                secTrendy: "Наши трендовые растения", secTopSelling: "Лидеры продаж", secReview: "Отзывы клиентов",
+                roomOffice: "Офис", roomBedroom: "Спальня", roomLiving: "Гостиная", roomKitchen: "Кухня",
+                footerDesc: "Дыхание природы и мир зелени теперь в вашем доме.", footerLinks: "Быстрые ссылки", footerSubs: "Подпишитесь",
+                careMedium: "Средний уход", careEasy: "Простой уход", careFast: "Быстрорастущее",
+                p1_name: "Калатея Премиум", p1_desc: "Отличное декоративное растение с красивыми полосатыми листьями.",
+                p2_name: "Монстера Делициоза", p2_desc: "Популярное тропическое растение, создающее атмосферу джунглей.",
+                p3_name: "Фикус Эластика", p3_desc: "Глянцевые темно-зеленые листья, идеально очищающие воздух от пыли.",
+                p4_name: "Алоэ Гранд", p4_desc: "Целебное комнатное растение Алоэ, за которым невероятно просто ухаживать.",
+                p5_name: "Сансевиерия O2", p5_desc: "Выделяет кислород даже ночью, идеальный выбор для здорового сна.",
+                p6_name: "Пустынный Кактус", p6_desc: "Практически не требует полива, максимально выносливый офисный кактус.",
+                p7_name: "Малый Настольный", p7_desc: "Компактное вечнозеленое растение для украшения рабочего стола.",
+                p8_name: "Свежий Воздух", p8_desc: "Эффективно снижает уровень углекислого газа в закрытых помещениях.",
+                p9_name: "Розовая Орхидея", p9_desc: "Приносит изысканную роскошь и яркие живые краски в ваш интерьер.",
+                p10_name: "Папоротник Классик", p10_desc: "Влаголюбивое традиционное растение с изящными перистыми листьями.",
+                p11_name: "Мастер Бонсай", p11_desc: "Шедевр японского искусства, миниатюрное дерево идеальной формы.",
+                p12_name: "Микс Суккулентов", p12_desc: "Милые и миниатюрные разноцветные суккуленты для уютных полок."
+            }
+        };
+
+        function openModal(id) {
+            const data = productsDatabase[id];
+            if (!data) return;
+
+            document.getElementById('modalName').innerText = translations[selectedLanguage][id + '_name'];
+            document.getElementById('modalDesc').innerText = translations[selectedLanguage][id + '_desc'];
+            document.getElementById('modalPrice').innerText = data.price;
+            document.getElementById('modalImg').src = data.img;
+            document.getElementById('statSize').innerText = data.size;
+            document.getElementById('statWater').innerText = data.water;
+            document.getElementById('statO2').innerText = data.o2;
+
+            document.getElementById('plantModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('plantModal').classList.add('hidden');
+        }
+
+        function addToCart() {
+            currentCart++;
+            document.getElementById('cartCount').innerText = currentCart;
+            closeModal();
+        }
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const val = e.target.value.toLowerCase();
+            document.querySelectorAll('.product-card').forEach(card => {
+                const name = card.querySelector('h4').innerText.toLowerCase();
+                if (name.includes(val)) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        });
+
+        document.getElementById('langSwitcher').addEventListener('change', (e) => {
+            selectedLanguage = e.target.value;
+            document.querySelectorAll('[data-lang]').forEach(element => {
+                const key = element.getAttribute('data-lang');
+                if (translations[selectedLanguage][key]) {
+                    element.innerText = translations[selectedLanguage][key];
+                }
+            });
+
+            // Grid elementlarining nomlarini ham srazu yangilash
+            for (let i = 1; i <= 12; i++) {
+                const nameNode = document.querySelectorAll(`[data-lang="p${i}_name"]`);
+                nameNode.forEach(node => {
+                    node.innerText = translations[selectedLanguage][`p${i}_name`];
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
